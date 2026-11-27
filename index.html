@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F2">
+<meta name="format-detection" content="telephone=no">
+<title>你最适合在哪座城市工作？| 20 题城市人格测试</title>
+<meta name="description" content="20 道题，测出你的城市人格，和那座真正适合你的城市。">
+<style>
+/* ============ 设计变量 ============ */
+:root{
+  --ink:#241A12;
+  --ink-2:#6E5B4C;
+  --ink-3:#A5927F;
+  --line:rgba(74,45,26,.09);
+  --accent:#FF5B4A;
+  --accent-soft:rgba(255,91,74,.10);
+  --radius:22px;
+  --shadow-s:0 2px 10px rgba(120,70,40,.05), 0 1px 2px rgba(120,70,40,.05);
+  --shadow-m:0 18px 40px -22px rgba(140,80,50,.45);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:#FFF8F2;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+::selection{background:var(--accent-soft)}
+
+/* ============ 背景 ============ */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(120% 90% at -10% -12%, #FFE3CC 0%, rgba(255,227,204,0) 55%),
+  radial-gradient(92% 70% at 110% -4%, #FFD9E2 0%, rgba(255,217,226,0) 55%),
+  radial-gradient(110% 78% at 50% 112%, #DEF3E9 0%, rgba(222,243,233,0) 62%),
+  #FFF8F2;
+}
+.bg::before,.bg::after{content:'';position:absolute;border-radius:50%;filter:blur(58px)}
+.bg::before{width:260px;height:260px;background:#FFD2B4;left:-90px;top:14%;opacity:.55}
+.bg::after{width:300px;height:300px;background:#C9E7FF;right:-130px;bottom:6%;opacity:.5}
+
+/* ============ 布局 ============ */
+#app{
+  max-width:560px;margin:0 auto;
+  padding:calc(18px + env(safe-area-inset-top)) 20px calc(34px + env(safe-area-inset-bottom));
+  min-height:100vh;min-height:100dvh;
+}
+.screen{display:none}
+.screen.is-active{display:block;animation:screenIn .42s var(--ease) both}
+#screen-intro.is-active,
+#screen-quiz.is-active{display:flex;flex-direction:column;min-height:calc(100dvh - 64px)}
+#screen-intro.is-active{align-items:center}
+#screen-quiz.is-active .qbody{flex:1}
+.quiz-foot{
+  margin-top:20px;padding-top:16px;border-top:1px dashed rgba(74,45,26,.12);
+  text-align:center;font-size:12.5px;font-weight:650;color:var(--ink-3);
+}
+.quiz-foot b{color:var(--ink-2);font-weight:800}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ 封面页 ============ */
+.intro{padding-top:6px;text-align:center}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow-s);
+  font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;
+}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--accent);font-style:normal}
+.intro h1{
+  margin:22px 0 0;
+  font-size:clamp(34px,9.6vw,42px);
+  line-height:1.22;letter-spacing:-.02em;font-weight:900;
+}
+.intro h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#FF7A5C,#FF3D6E 60%,#FF6B4A);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{margin:16px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.lead b{color:var(--ink);font-weight:800}
+.city-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 0}
+.city-strip span{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:7px 12px;border-radius:12px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);
+  font-size:13px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow-s);
+}
+.city-strip span:nth-child(3n+1){transform:rotate(-1.4deg)}
+.city-strip span:nth-child(3n+2){transform:rotate(1deg)}
+.start-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;margin-top:30px;padding:18px 24px;border-radius:20px;
+  background:linear-gradient(135deg,#FF7E56,#FF445F 62%,#FF5C7A);
+  color:#fff;font-size:17px;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 16px 30px -14px rgba(255,68,95,.85), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s var(--ease),box-shadow .18s;
+}
+.start-btn:active{transform:translateY(2px) scale(.99);box-shadow:0 8px 20px -12px rgba(255,68,95,.9)}
+.start-btn svg{width:18px;height:18px}
+.tiny{margin:14px 0 0;font-size:12.5px;color:var(--ink-3)}
+.what{
+  width:100%;margin-top:24px;padding:17px 18px 15px;border-radius:20px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);
+  box-shadow:var(--shadow-s);text-align:left;
+}
+.what-t{margin:0 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-3)}
+.what ul{margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.what li{list-style:none;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:650;color:#3B2C21}
+.what li i{
+  font-style:normal;font-size:10.5px;font-weight:900;color:var(--accent);
+  background:var(--accent-soft);width:21px;height:21px;border-radius:7px;
+  display:grid;place-items:center;flex:none;
+}
+.resume{
+  display:block;width:100%;margin-top:16px;padding:10px;
+  font-size:13px;font-weight:700;color:var(--accent);
+}
+.resume[hidden]{display:none}
+.intro-foot{
+  margin-top:auto;padding-top:26px;border-top:1px dashed rgba(74,45,26,.12);
+  font-size:12px;color:var(--ink-3);line-height:1.7;width:100%;
+}
+
+/* ============ 答题页 ============ */
+.quiz-head{display:flex;align-items:center;gap:12px;height:38px}
+.icon-btn{
+  width:38px;height:38px;flex:none;border-radius:12px;
+  background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow-s);display:grid;place-items:center;
+  font-size:17px;color:var(--ink-2);
+  transition:transform .16s var(--ease),opacity .16s;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn[disabled]{opacity:.28;pointer-events:none}
+.counter{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+.counter b{font-size:16px;color:var(--ink);letter-spacing:0}
+.progress{height:6px;margin:14px 0 0;border-radius:99px;background:rgba(74,45,26,.08);overflow:hidden}
+.progress i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#FF8A5B,#FF4C6B);
+  transition:width .45s var(--ease);
+}
+.qbody{margin-top:26px;display:flex;flex-direction:column;justify-content:center;padding-bottom:70px}
+.qbody.in{animation:qIn .38s var(--ease) both}
+@keyframes qIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.q-tag{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;
+  color:var(--accent);text-transform:uppercase;
+}
+.q-title{
+  margin:10px 0 0;font-size:clamp(22px,6.4vw,26px);
+  line-height:1.42;font-weight:900;letter-spacing:-.01em;
+}
+.options{display:flex;flex-direction:column;gap:11px;margin:26px 0 0}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:16px 16px 16px 14px;border-radius:18px;
+  border:1.5px solid var(--line);background:rgba(255,255,255,.92);
+  box-shadow:var(--shadow-s);
+  transition:transform .18s var(--ease),border-color .2s,background .2s,box-shadow .2s;
+}
+.opt .key{
+  flex:none;width:27px;height:27px;border-radius:9px;background:#F4E9DF;
+  color:var(--ink-2);font-size:12.5px;font-weight:900;
+  display:grid;place-items:center;transition:background .2s,color .2s;
+}
+.opt .txt{font-size:15.5px;line-height:1.5;font-weight:650;letter-spacing:-.005em}
+.opt:active{transform:scale(.985)}
+@media (hover:hover){
+  .opt:hover{border-color:rgba(255,91,74,.42);background:#FFFCFA;box-shadow:0 8px 22px -14px rgba(160,90,60,.5)}
+  .opt:hover .key{background:var(--accent-soft);color:var(--accent)}
+}
+.opt.is-picked{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 10px 26px -16px rgba(255,91,74,.9)}
+.opt.is-picked .key{background:var(--accent);color:#fff}
+.opt.is-dim{opacity:.5}
+
+/* ============ 结果页 ============ */
+.result{padding-top:4px}
+.res-hero{text-align:center;padding:6px 0 4px}
+.ring-wrap{position:relative;width:112px;height:112px;margin:0 auto}
+.ring{width:112px;height:112px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .track{stroke:rgba(74,45,26,.09)}
+.ring .bar{stroke:var(--accent);stroke-dasharray:333;stroke-dashoffset:333;transition:stroke-dashoffset 1.2s var(--ease)}
+.ring-num{
+  position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;
+  padding-top:38px;font-weight:900;
+}
+.ring-num b{font-size:30px;letter-spacing:-.02em}
+.ring-num span{font-size:13px;color:var(--ink-3);margin-left:1px}
+.res-eyebrow{margin:16px 0 0;font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--ink-3)}
+.city-name{
+  margin:6px 0 0;font-size:clamp(44px,13vw,56px);font-weight:900;
+  letter-spacing:-.03em;line-height:1.1;color:var(--accent);
+}
+.city-sub{margin:8px 0 0;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
+.persona{
+  display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+  padding:9px 16px;border-radius:999px;
+  background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow-s);font-size:15px;font-weight:800;
+}
+.persona em{font-style:normal;font-size:17px}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}
+.chip{
+  padding:6px 12px;border-radius:999px;background:var(--accent-soft);
+  color:var(--accent);font-size:12.5px;font-weight:800;
+}
+.chip.ghost{background:rgba(255,255,255,.85);color:var(--ink-2);border:1px solid var(--line)}
+
+.card{
+  margin-top:14px;padding:18px 18px 17px;border-radius:var(--radius);
+  background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow-m);
+}
+.card h3{
+  margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;
+  color:var(--ink-3);display:flex;align-items:center;gap:7px;
+}
+.card h3::before{content:'';width:14px;height:3px;border-radius:2px;background:var(--accent)}
+.card p{margin:0;font-size:14.5px;line-height:1.82;color:#3B2C21}
+.vibe-list{display:flex;flex-direction:column;gap:9px}
+.vibe-list li{
+  list-style:none;display:flex;gap:9px;align-items:flex-start;
+  font-size:14px;line-height:1.68;color:#3B2C21;
+}
+.vibe-list li::before{content:'·';color:var(--accent);font-weight:900;font-size:20px;line-height:1.15}
+.vibe-list{margin:0;padding:0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.tags span{
+  padding:5px 11px;border-radius:9px;background:#F7EFE8;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);
+}
+.card.warn{background:linear-gradient(180deg,#FFF9E4,#FFF5D6);border-color:#F5E2A8;box-shadow:0 14px 30px -24px rgba(190,150,60,.9)}
+.card.warn h3{color:#B08A3E}
+.card.warn h3::before{background:#E9B949}
+.card.warn p{color:#6B5325}
+.quote{
+  margin:18px 0 0;padding:22px 20px;border-radius:var(--radius);
+  background:var(--accent-soft);border:1px dashed rgba(255,91,74,.35);
+  font-size:17px;line-height:1.66;font-weight:800;color:var(--accent);
+  text-align:center;letter-spacing:-.01em;text-wrap:balance;
+}
+.rank{margin-top:14px}
+.rank-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.rank-row .rn{width:30px;font-size:14px;font-weight:800;color:var(--ink-2);flex:none}
+.rank-row .rt{width:34px;font-size:13px;flex:none;text-align:center}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(74,45,26,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);opacity:.9;width:0;transition:width .9s var(--ease)}
+.bar.b2 i{background:#FFC24B}
+.bar.b3 i{background:#9BC9B4}
+.rank-row .rp{width:36px;text-align:right;font-size:13px;font-weight:800;color:var(--ink-2);flex:none}
+.rank-note{margin:8px 0 0;font-size:12px;color:var(--ink-3);line-height:1.6}
+
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:16px;border-radius:17px;font-size:15.5px;font-weight:900;
+  transition:transform .16s var(--ease),box-shadow .18s;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{
+  background:linear-gradient(135deg,#FF7E56,#FF445F 62%,#FF5C7A);color:#fff;
+  box-shadow:0 14px 26px -14px rgba(255,68,95,.85), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn.ghost{
+  background:rgba(255,255,255,.9);color:var(--ink);border:1.5px solid var(--line);
+  box-shadow:var(--shadow-s);
+}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn{flex:1}
+.result-foot{margin:22px 0 0;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+
+/* ============ 海报层 ============ */
+.poster{
+  position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;padding:24px;
+  background:rgba(36,26,18,.72);backdrop-filter:blur(8px);
+  animation:fade .25s ease both;
+}
+.poster[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.poster img{
+  width:100%;max-width:330px;border-radius:16px;
+  box-shadow:0 24px 50px rgba(0,0,0,.4);display:block;
+}
+.poster-tip{font-size:12.5px;color:rgba(255,255,255,.86);font-weight:700}
+.poster .close{
+  padding:11px 26px;border-radius:999px;background:rgba(255,255,255,.92);
+  font-size:14px;font-weight:800;color:var(--ink);
+}
+
+/* ============ 付费解锁 ============ */
+.paywall{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(30,20,14,.56);backdrop-filter:blur(6px);animation:fade .22s ease both;
+}
+.paywall[hidden]{display:none}
+.pay-card{
+  width:100%;max-width:560px;background:#FFFDFB;border-radius:26px 26px 0 0;
+  padding:14px 22px calc(22px + env(safe-area-inset-bottom));
+  max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  box-shadow:0 -18px 50px rgba(0,0,0,.28);
+  animation:sheetUp .38s var(--ease) both;
+}
+@keyframes sheetUp{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.pay-grip{width:44px;height:5px;border-radius:99px;background:rgba(74,45,26,.14);margin:0 auto 16px}
+.pay-title{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.pay-desc{margin:9px 0 0;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+.pay-desc b{color:var(--ink);font-weight:800;letter-spacing:.04em}
+
+/* 购买区：二维码 / 购买按钮 / 微信号，配了哪个显示哪个 */
+.pay-goods{
+  margin-top:16px;padding:16px 14px;border-radius:18px;
+  background:#FFF7F1;border:1.5px dashed rgba(255,91,74,.34);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.pay-goods[hidden]{display:none}
+.pay-qr{width:176px;height:176px;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:var(--shadow-s)}
+.pay-qr[hidden]{display:none}
+.pay-tip{margin:0;font-size:12.5px;line-height:1.68;color:var(--ink-2);text-align:center}
+.pay-tip b{color:var(--ink);font-weight:900}
+.pay-price{color:var(--accent);font-weight:900;font-size:15px}
+.pay-or{
+  display:flex;align-items:center;gap:10px;margin:18px 0 0;
+  font-size:12px;font-weight:700;color:var(--ink-3);
+}
+.pay-or::before,.pay-or::after{content:'';flex:1;height:1px;background:rgba(74,45,26,.12)}
+.pay-or[hidden]{display:none}
+.pay-input{
+  width:100%;margin-top:16px;padding:15px 16px;border-radius:14px;
+  border:1.5px solid var(--line);background:#FBF6F1;color:var(--ink);
+  font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.06em;
+  text-align:left;text-transform:uppercase;
+}
+.pay-input::placeholder{letter-spacing:.04em;font-weight:700;color:#C3B2A2;text-transform:none}
+.pay-input:focus{outline:none;border-color:var(--accent);background:#fff}
+.pay-err{margin:7px 0 0;min-height:17px;font-size:12.5px;font-weight:700;color:#E0453C}
+.pay-btn{
+  width:100%;margin-top:10px;padding:16px;border-radius:16px;
+  background:linear-gradient(135deg,#FF7E56,#FF445F 62%,#FF5C7A);color:#fff;
+  font-size:16px;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 14px 26px -16px rgba(255,68,95,.9);
+}
+.pay-btn:active{transform:scale(.99)}
+.pay-buy{
+  display:block;margin-top:16px;padding:15px;border-radius:16px;text-align:center;
+  background:linear-gradient(135deg,#FF7E56,#FF445F 62%,#FF5C7A);color:#fff;
+  font-size:15.5px;font-weight:900;letter-spacing:.02em;text-decoration:none;
+  box-shadow:0 14px 26px -16px rgba(255,68,95,.9);
+}
+.pay-buy:active{transform:scale(.99)}
+.pay-buy[hidden]{display:none}
+/* 有购买入口时，"验证激活码"降级成次要按钮 */
+.paywall.has-buy .pay-btn{
+  background:#fff;border:1.5px solid var(--line);color:var(--ink);
+  box-shadow:var(--shadow-s);
+}
+.pay-foot{margin:14px 0 0;text-align:center;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+.pay-close{
+  display:block;width:100%;margin-top:6px;padding:10px;
+  font-size:13px;font-weight:700;color:var(--ink-3);
+}
+
+/* 结果锁定态 */
+.teaser-lock{
+  width:64px;height:64px;margin:18px auto 0;border-radius:22px;
+  background:rgba(74,45,26,.06);display:grid;place-items:center;font-size:28px;
+}
+.teaser-city{
+  margin:12px 0 0;font-size:clamp(30px,9vw,38px);font-weight:900;
+  letter-spacing:.05em;color:#C9B7A6;filter:blur(2.5px);user-select:none;
+}
+.teaser-hook{
+  margin:16px auto 0;max-width:300px;padding:14px 18px;border-radius:16px;
+  background:rgba(255,255,255,.9);border:1px dashed rgba(74,45,26,.18);
+  font-size:13.5px;line-height:1.7;font-weight:650;color:var(--ink-2);
+}
+.teaser-hook b{color:var(--accent);font-weight:900}
+
+/* ============ 其他 ============ */
+.toast{
+  position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));
+  transform:translate(-50%,20px);z-index:60;
+  padding:12px 20px;border-radius:999px;
+  background:rgba(36,26,18,.92);color:#fff;font-size:13.5px;font-weight:700;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+html.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div id="app">
+
+  <!-- ================= 封面 ================= -->
+  <section class="screen is-active intro" id="screen-intro">
+    <span class="pill"><i></i>城市人格测试 · 20 题</span>
+    <h1>你最适合<br>在哪座<em>城市工作</em>？</h1>
+    <p class="lead">20 道选择题，测出你的<b>城市人格</b>，<br>和那座真正适合你的城市。</p>
+    <div class="city-strip" id="cityStrip"></div>
+    <button class="start-btn" id="startBtn">
+      开始测试
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+    <button class="resume" id="resumeBtn" hidden>继续上次的进度 →</button>
+    <p class="tiny">约 2 分钟 · 不用登录 · 结果可存图</p>
+    <div class="what">
+      <p class="what-t">测完你会得到</p>
+      <ul>
+        <li><i>01</i>8 座城市里，和你最搭的那一座</li>
+        <li><i>02</i>3 个关键词，和一份匹配度</li>
+        <li><i>03</i>一句认真的劝退提醒</li>
+        <li id="whatUnlock" hidden><i>04</i>输入激活码，解锁全部内容</li>
+      </ul>
+    </div>
+    <div class="intro-foot">
+      仅供娱乐，请勿据此辞职。<br>结果不预测命运，只帮你把「想要什么」说清楚一点。
+    </div>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-head">
+      <button class="icon-btn" id="backBtn" aria-label="上一题">←</button>
+      <div class="counter"><b id="qNow">01</b> / 20</div>
+    </div>
+    <div class="progress"><i id="progressFill"></i></div>
+    <div class="qbody" id="qbody">
+      <span class="q-tag" id="qTag">QUESTION 01</span>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="options" id="options"></div>
+    </div>
+    <p class="quiz-foot" id="quizFoot">凭直觉选，别纠结 · 还剩 <b>20</b> 题</p>
+  </section>
+
+  <!-- ================= 结果 ================= -->
+  <section class="screen result" id="screen-result"></section>
+
+  <!-- ================= 海报 ================= -->
+  <div class="poster" id="poster" hidden>
+    <img id="posterImg" alt="测试结果海报">
+    <p class="poster-tip">长按图片保存到相册 · 或截图</p>
+    <button class="close" id="posterClose">关闭</button>
+  </div>
+
+  <!-- ================= 付费解锁 ================= -->
+  <div class="paywall" id="paywall" hidden>
+    <div class="pay-card">
+      <div class="pay-grip"></div>
+      <h3 class="pay-title" id="payTitle">解锁完整结果</h3>
+      <p class="pay-desc" id="payDesc">20 道题都答完了，就差最后一步。</p>
+
+      <div class="pay-goods" id="payGoods" hidden>
+        <img class="pay-qr" id="payQr" alt="收款码" hidden>
+        <p class="pay-tip" id="payTip"></p>
+      </div>
+      <a class="pay-buy" id="payBuy" href="#" target="_blank" rel="noopener" hidden>立即解锁 →</a>
+
+      <p class="pay-or" id="payOr">已有激活码？在下面输入</p>
+      <input class="pay-input" id="payInput" type="text" inputmode="text" autocomplete="off"
+             autocorrect="off" autocapitalize="characters" spellcheck="false"
+             placeholder="CQ-XXXX-XXXX-XXXX" maxlength="24" aria-label="激活码">
+      <p class="pay-err" id="payErr"></p>
+      <button class="pay-btn" id="payBtn">验证激活码</button>
+      <p class="pay-foot">一次解锁，永久有效 · 换设备重新输入即可</p>
+      <button class="pay-close" id="payClose">暂时不用</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const DATA = {"meta":{"title":"你最适合在哪座城市工作？","subtitle":"20 道题，测出你的城市人格和该去的城市","brand":"城市人格研究所","note":"约 2 分钟 · 不用登录 · 结果可以存图"},"cities":{"shenzhen":{"name":"深圳","en":"SHENZHEN","emoji":"🌆","persona":"搞钱特种兵","type":"效率至上型","color":"#FF5B4A","keywords":["上升期","结果导向","敢赌"],"why":"你受不了「再等等看」，也不太相信「稳定压倒一切」。比起被安排得明明白白，你更想亲手把牌打好——深圳就是那种会把你的野心当正经事听的地方。这里没人细究你从哪来，只关心你打算做到哪一步。","industries":"硬件与智能终端 / 跨境电商 / 新能源 / 互联网平台 / 销售与BD","warning":"房租和通勤会定期偷走你的热情，社交圈更新速度比你换手机还快。来之前先备好三个月生活费，别裸辞硬冲。","quote":"在这里，野心不是缺点，是简历。","vibe":["早高峰的地铁里，所有人都在看行业新闻","周末的咖啡馆＝临时会议室","加班到十点，楼下还有三家店在营业"]},"shanghai":{"name":"上海","en":"SHANGHAI","emoji":"☕","persona":"精致务实的边界感人类","type":"体面优先型","color":"#7C6BF0","keywords":["审美","边界感","长期主义"],"why":"你在意秩序，也在意好看。你不排斥努力，但拒绝用狼狈换成绩。上海最懂这种「既要又要」——规则、审美和机会都摆在明面上，你只要按自己的节奏往上走，没人催你表演努力。","industries":"外企与咨询 / 品牌与市场 / 时尚与设计 / 金融 / 消费零售","warning":"这里的「体面」是有标价的：房租、咖啡、社交。别为了撑住一个壳，把日子过成KPI。","quote":"把生活过得像作品，是需要成本的。","vibe":["梧桐区的周末，咖啡比人多","同事之间客气又清楚，下班互不打扰","地铁里的穿搭水准高到像在选秀"]},"beijing":{"name":"北京","en":"BEIJING","emoji":"🏛️","persona":"资源型理想主义者","type":"平台优先型","color":"#C8901F","keywords":["平台","人脉","理想主义"],"why":"你要的不只是一份工作，而是一个能站上去的位置。北京给的是「可能性密度」：政策、资本、内容、技术、牛人全挤在一座城里，随便走进一个饭局都可能改写方向。","industries":"互联网大厂总部 / 文化传媒与出版 / 政策研究与智库 / 人工智能 / 教育","warning":"通勤一小时是常态，冬天很干，圈子很讲「你是谁介绍的」。心气高的人容易在这里又燃又累。","quote":"在北京，你要么很有想法，要么认识很有想法的人。","vibe":["五道口和国贸是两个平行世界","饭局上的名片比菜上得快","冬天屋里暖气热到穿短袖"]},"hangzhou":{"name":"杭州","en":"HANGZHOU","emoji":"🌿","persona":"自由生长的手艺人","type":"内容创业型","color":"#2EB89A","keywords":["创造力","副业脑","生活方式"],"why":"你脑子里永远有「要不我自己搞一个」的念头。杭州刚好把这条路铺得很软：电商、内容、直播、AI工具，一个人也能搭起一条小生意。城市本身又足够好看，让你在搞钱和不搞钱之间随时切换。","industries":"电商与直播 / 内容与MCN / 设计与品牌 / AI应用 / 独立开发者","warning":"「人人都在创业」的另一面，是人人都在焦虑。这里的松弛感，有时候也是要发朋友圈的。","quote":"在杭州，副业不是退路，是主线。","vibe":["咖啡馆里一半人在剪视频","从公司走到西湖只要二十分钟","聊三句就有人问你做什么账号"]},"guangzhou":{"name":"广州","en":"GUANGZHOU","emoji":"🍲","persona":"低调搞钱的务实派","type":"烟火气型","color":"#F2782B","keywords":["务实","性价比","好吃"],"why":"你不喜欢把努力挂在嘴上，也不爱为面子买单。广州最舒服的地方是「不表演」：房租友好、吃饭便宜、生意讲究实在。你可以一边认真搞钱，一边认真吃一顿好的。","industries":"商贸与外贸 / 消费品与供应链 / 电商 / 餐饮食品 / 医疗健康","warning":"机会密度不如深沪，涨薪节奏偏慢。想要很高天花板的人，可能会觉得这里太温吞。","quote":"先吃饱，再谈理想。广州人不觉得这有什么问题。","vibe":["楼下茶餐厅的老板记得你几分熟","谈生意从早茶开始，到晚饭结束","一年四季都能穿短袖出门"]},"chengdu":{"name":"成都","en":"CHENGDU","emoji":"🐼","persona":"生活优先的松弛选手","type":"反内卷型","color":"#4FA3E3","keywords":["松弛","会玩","自洽"],"why":"你不是没有野心，只是不接受用生活去换。成都的厉害之处在于，它让你觉得「过得舒服」本身就是一种成就——下班有火锅，周末有山，钱少一点好像也没那么严重。","industries":"游戏与文创 / 新媒体 / 医疗与生物 / 电子信息 / 远程与自由职业","warning":"平均薪资确实低一档，「来了就不想走」也可能变成「来了就没往前挪」。想清楚你要生活，还是要赢。","quote":"你可以很努力，但没必要看起来很累。","vibe":["下午三点的茶馆坐满了不上班的人","周末开车一小时就能进山","凌晨的火锅店还在排队"]},"suzhou":{"name":"苏州","en":"SUZHOU","emoji":"🏡","persona":"稳健长期主义的邻家优等生","type":"宜居型","color":"#57B36B","keywords":["稳定","宜居","长期主义"],"why":"你不喜欢赌，也不喜欢折腾。你要的是「可控的好日子」：房子够得着，通勤不太长，工作体面还能陪家人吃晚饭。苏州刚好把这几件事都安排妥了，节奏慢，但不落后。","industries":"智能制造与半导体 / 外企与制造业 / 生物医药 / 跨境电商 / 教育","warning":"圈子偏稳，创新氛围没那么浓。想搞点新东西的时候，可能会有点孤独。","quote":"不一定要赢在起跑线，也可以赢在不用一直跑。","vibe":["通勤二十分钟，回家还能做个饭","周末逛逛园子，不用出城","同事大多干了五六年，很少跳槽"]},"changsha":{"name":"长沙","en":"CHANGSHA","emoji":"🌶️","persona":"快乐至上的社交发电机","type":"氛围感型","color":"#E85D9A","keywords":["热闹","性价比","敢玩"],"why":"你的能量来自人。你喜欢热闹、喜欢深夜还开着的店、喜欢一群人把普通日子过出节目效果。长沙就是那种「很便宜但很快乐」的城市，工资不算高，但你能活得像个主角。","industries":"文娱与综艺 / 餐饮与连锁 / 新媒体 / 电商 / 文旅","warning":"天花板和薪资都不算高，行业也偏集中。别只被「好玩」吸引，先想清楚三年后你靠什么涨薪。","quote":"会玩的人，在哪里都不会过得太差。","vibe":["凌晨两点，五一广场比白天还挤","一杯奶茶的钱能买到一整晚的快乐","朋友聚会从来不需要理由"]}},"questions":[{"q":"周日晚上十点，你通常在干嘛？","options":[{"t":"还在回消息、改周报，明天有硬仗","s":{"beijing":2,"shenzhen":1}},{"t":"折腾自己的小项目，越弄越兴奋","s":{"hangzhou":2,"shenzhen":1}},{"t":"已经躺下了，作息比闹钟还准","s":{"suzhou":2,"shanghai":1}},{"t":"刚吃完夜宵回来，明天的事明天说","s":{"changsha":2,"chengdu":1}}]},{"q":"理想的通勤时间是？","options":[{"t":"15 分钟以内，多睡一分钟都是赚","s":{"suzhou":2,"chengdu":1}},{"t":"半小时，路上正好听完一期播客","s":{"shanghai":2,"suzhou":1}},{"t":"一小时也行，只要公司在核心区","s":{"beijing":2,"guangzhou":1}},{"t":"无所谓，我常在外面跑、见人","s":{"guangzhou":2,"shenzhen":1}}]},{"q":"两个 offer 薪水一样，你选？","options":[{"t":"大厂核心岗，卷，但履历硬","s":{"beijing":2,"shenzhen":1}},{"t":"小团队从 0 到 1，什么都得干","s":{"hangzhou":2,"guangzhou":1}},{"t":"国企或事业单位，稳定到退休","s":{"suzhou":2,"beijing":1}},{"t":"远程或自由职业，时间自己定","s":{"chengdu":2,"changsha":1}}]},{"q":"你最受不了哪种同事？","options":[{"t":"混日子的，把整个项目拖慢","s":{"shenzhen":2,"shanghai":1}},{"t":"只会走流程，一点不肯变通","s":{"hangzhou":2,"suzhou":1}},{"t":"搞小圈子、抢功劳、不讲规则","s":{"shanghai":2,"beijing":1}},{"t":"半夜三点还在群里 @ 人，逼你卷","s":{"changsha":2,"chengdu":1}}]},{"q":"周末你更想做什么？","options":[{"t":"去新开的店、展、市集打卡","s":{"shanghai":2,"hangzhou":1}},{"t":"在家躺着点外卖，谁也别找我","s":{"chengdu":2,"suzhou":1}},{"t":"约朋友吃饭喝酒聊到半夜","s":{"changsha":2,"guangzhou":1}},{"t":"学点新东西，或者搞副业","s":{"shenzhen":2,"hangzhou":1}}]},{"q":"关于租房，你的想法是？","options":[{"t":"房租别超过工资 25%，能省则省","s":{"guangzhou":2,"suzhou":1}},{"t":"宁可贵点，也要住得好看舒服","s":{"shanghai":2,"hangzhou":1}},{"t":"先住公司附近，方便随时加班","s":{"shenzhen":2,"beijing":1}},{"t":"喜欢合租，人多才有生活气","s":{"changsha":2,"chengdu":1}}]},{"q":"你对「人情世故」的耐受度是？","options":[{"t":"挺擅长的，关系就是资源","s":{"beijing":2,"guangzhou":1}},{"t":"会做但不爱做，能少则少","s":{"shanghai":2,"suzhou":1}},{"t":"完全不擅长，只想靠作品说话","s":{"hangzhou":2,"shenzhen":1}},{"t":"讨厌虚伪，随时准备走人","s":{"chengdu":2,"changsha":1}}]},{"q":"天气对你来说有多重要？","options":[{"t":"太重要，阴雨太多我会抑郁，要阳光","s":{"beijing":2,"shenzhen":1}},{"t":"喜欢四季分明，有冬天才像一年","s":{"suzhou":2,"beijing":1}},{"t":"喜欢有海、有江、有风，夏天长一点","s":{"guangzhou":2,"shenzhen":1}},{"t":"无所谓，反正基本都在室内","s":{"shanghai":2,"suzhou":1}}]},{"q":"你的存钱观更像哪一种？","options":[{"t":"每月强制存，账户数字就是安全感","s":{"guangzhou":2,"suzhou":1}},{"t":"存钱是为了「随时能走」的底气","s":{"chengdu":2,"changsha":1}},{"t":"钱要花在体验上，人生只有一次","s":{"shanghai":2,"hangzhou":1}},{"t":"愿意花在人情和关系上，以后会回来","s":{"beijing":2,"guangzhou":1}}]},{"q":"五年后，你希望自己在哪里？","options":[{"t":"一个更大的 title 上","s":{"shenzhen":2,"beijing":1}},{"t":"一个自己做的项目或品牌里","s":{"hangzhou":2,"changsha":1}},{"t":"一个安稳的小家，工作生活都还行","s":{"suzhou":2,"chengdu":1}},{"t":"还没定，可能已经换了两三个城市","s":{"chengdu":2,"changsha":1}}]},{"q":"你更喜欢哪种城市风景？","options":[{"t":"玻璃幕墙的 CBD，电梯里全是精英","s":{"shanghai":2,"beijing":1}},{"t":"老街、菜市场、楼下的糖水铺","s":{"guangzhou":2,"changsha":1}},{"t":"江边、海边、山，随时能出走","s":{"changsha":2,"chengdu":1}},{"t":"老洋房、梧桐树、咖啡馆","s":{"hangzhou":2,"shanghai":1}}]},{"q":"加班到晚上九点，你会？","options":[{"t":"顺手点个宵夜，和同事再聊会儿","s":{"changsha":2,"guangzhou":1}},{"t":"直接回家，一秒都不想多待","s":{"chengdu":2,"suzhou":1}},{"t":"反正也没事，再干两小时","s":{"shenzhen":2,"beijing":1}},{"t":"去楼下健身房或小酒馆，把这一天救回来","s":{"shanghai":2,"changsha":1}}]},{"q":"遇到职场不公，你的第一反应是？","options":[{"t":"先忍一下，别把关系搞僵","s":{"suzhou":2,"beijing":1}},{"t":"当场刚，据理力争","s":{"shenzhen":2,"hangzhou":1}},{"t":"默默更新简历，找机会走","s":{"shanghai":2,"hangzhou":1}},{"t":"找规则、找证据、找更高层","s":{"beijing":2,"shanghai":1}}]},{"q":"你的社交电量是？","options":[{"t":"社交牛人，人越多越来电","s":{"changsha":2,"guangzhou":1}},{"t":"三五个好友就够了","s":{"suzhou":2,"chengdu":1}},{"t":"社交很耗电，但为了事业能演","s":{"beijing":2,"shenzhen":1}},{"t":"一个人待着最舒服","s":{"hangzhou":2,"chengdu":1}}]},{"q":"你怎么看「卷」这件事？","options":[{"t":"卷不赢就换赛道，我去新行业","s":{"hangzhou":2,"shenzhen":1}},{"t":"卷是常态，卷赢了才有选择权","s":{"shenzhen":2,"beijing":1}},{"t":"我不卷，我要生活","s":{"chengdu":2,"changsha":1}},{"t":"卷得有意义就行，我看重成长","s":{"beijing":2,"shanghai":1}}]},{"q":"如果要在这座城市待十年，你最看重？","options":[{"t":"房子和教育，得能扎根","s":{"suzhou":2,"guangzhou":1}},{"t":"工作和上升空间，随时能跳","s":{"shenzhen":2,"shanghai":1}},{"t":"生活成本和生活质量的比例","s":{"changsha":2,"chengdu":1}},{"t":"朋友都在这儿，有人陪","s":{"guangzhou":2,"chengdu":1}}]},{"q":"你对「换城市」的态度是？","options":[{"t":"换过或想换，人生就是多试几次","s":{"shenzhen":2,"chengdu":1}},{"t":"只在有明确更好的 offer 时才换","s":{"beijing":2,"shanghai":1}},{"t":"能不换就不换，重新开始太累","s":{"suzhou":2,"guangzhou":1}},{"t":"想换到更舒服的地方待着","s":{"chengdu":2,"changsha":1}}]},{"q":"买东西的时候，你更看重？","options":[{"t":"品牌和质感，贵一点没关系","s":{"shanghai":2,"suzhou":1}},{"t":"性价比，能省就省","s":{"guangzhou":2,"chengdu":1}},{"t":"设计和独特，不想撞款","s":{"hangzhou":2,"shanghai":1}},{"t":"实用耐用，能用十年那种","s":{"suzhou":2,"guangzhou":1}}]},{"q":"如果明天不用上班，你会？","options":[{"t":"睡到自然醒，然后去逛菜市场","s":{"guangzhou":2,"chengdu":1}},{"t":"去爬山、看海，或者周边小城","s":{"changsha":2,"hangzhou":1}},{"t":"打开电脑做自己的东西","s":{"hangzhou":2,"shenzhen":1}},{"t":"约人谈事、见客户、看机会","s":{"guangzhou":2,"shenzhen":1}}]},{"q":"你希望别人怎么形容你？","options":[{"t":"「他很拼，也很能干」","s":{"shenzhen":2,"changsha":1}},{"t":"「他很有意思，想法特别多」","s":{"hangzhou":2,"changsha":1}},{"t":"「他很稳，靠得住」","s":{"suzhou":2,"beijing":1}},{"t":"「他很会生活，跟他在一起很舒服」","s":{"chengdu":2,"guangzhou":1}}]}]};
+
+(function () {
+  'use strict';
+
+  /* ---------- 基础 ---------- */
+  const CITIES = Object.keys(DATA.cities);
+  const QS = DATA.questions;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const BRAND = '城市人格研究所';
+  const HANDLE = '@城市人格研究所';
+  const STORE_KEY = 'cityquiz_v1';
+  const UNLOCK_KEY = 'cq_unlock_v1';
+
+  /* ============ 付费开关（改这里） ============
+     mode:    'before' 先付费再答题 | 'after' 答完题、看结果前付费 | 'off' 完全免费
+     price:   只用于文案展示，不参与任何计算
+     secret:  生成激活码用的密钥，改成一串只有你知道的字符（改了之后旧码全部失效）
+     buyUrl:  发卡平台 / 小店商品页链接，填了就显示「立即解锁」按钮
+     qr:      收款码图片路径，例如 'pay.png'（放在 index.html 同一目录）
+     contact: 你的微信号，填了就显示「付款后加微信领码」
+     三个购买入口都不填 → 弹窗里只保留输入激活码                    */
+  const PAY = {
+    mode: 'after',
+    price: '2.9',
+    secret: 'cq-2416e3553fd5472ab22ea7a9d05e4a1bf0489d00b3',
+    buyUrl: '',
+    qr: '',
+    contact: ''
+  };
+
+  const $ = s => document.querySelector(s);
+  const els = {
+    intro: $('#screen-intro'), quiz: $('#screen-quiz'), result: $('#screen-result'),
+    qbody: $('#qbody'), qTag: $('#qTag'), qTitle: $('#qTitle'), options: $('#options'),
+    qNow: $('#qNow'), bar: $('#progressFill'), back: $('#backBtn'), foot: $('#quizFoot'),
+    start: $('#startBtn'), resume: $('#resumeBtn'),
+    poster: $('#poster'), posterImg: $('#posterImg'), posterClose: $('#posterClose'),
+    paywall: $('#paywall'), payTitle: $('#payTitle'), payDesc: $('#payDesc'),
+    payInput: $('#payInput'), payErr: $('#payErr'), payBtn: $('#payBtn'),
+    payBuy: $('#payBuy'), payClose: $('#payClose'),
+    payGoods: $('#payGoods'), payQr: $('#payQr'), payTip: $('#payTip'), payOr: $('#payOr'),
+    toast: $('#toast')
+  };
+
+  let idx = 0;
+  const answers = new Array(QS.length).fill(null);
+  let locked = false;
+
+  /* ---------- 工具 ---------- */
+  function showScreen(id) {
+    ['screen-intro', 'screen-quiz', 'screen-result'].forEach(k => {
+      document.getElementById(k).classList.toggle('is-active', k === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove('show'), 1900);
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ answers, idx }));
+    } catch (e) { /* 隐私模式下忽略 */ }
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  /* ---------- 激活码 ---------- */
+  const CODE_CHARSET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 去掉 I O 0 1，避免认错
+  let unlockedCache = null;
+  let payCallback = null;
+
+  function fnv1a(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  /* 由 8 位随机段算出 4 位校验段：与 gen-code.py 完全一致 */
+  function codeCheck(r) {
+    let h = fnv1a(PAY.secret + '|' + r);
+    h = fnv1a(r + '|' + String(h) + '|' + PAY.secret);
+    let out = '';
+    for (let i = 0; i < 4; i++) {
+      out += CODE_CHARSET[h % 32];
+      h = ((h >>> 5) ^ Math.imul(h, 2654435761)) >>> 0;
+    }
+    return out;
+  }
+
+  function verifyCode(raw) {
+    const c = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length !== 14 || c.slice(0, 2) !== 'CQ') return false;
+    const r = c.slice(2, 10);
+    const chk = c.slice(10);
+    for (const ch of r + chk) {
+      if (CODE_CHARSET.indexOf(ch) < 0) return false;
+    }
+    return codeCheck(r) === chk;
+  }
+
+  function isUnlocked() {
+    if (PAY.mode === 'off') return true;
+    if (unlockedCache !== null) return unlockedCache;
+    try { unlockedCache = localStorage.getItem(UNLOCK_KEY) === '1'; }
+    catch (e) { unlockedCache = false; }
+    return unlockedCache;
+  }
+
+  function setUnlocked() {
+    unlockedCache = true;
+    try { localStorage.setItem(UNLOCK_KEY, '1'); } catch (e) { }
+  }
+
+  function bumpTries() {
+    const now = Date.now();
+    let rec = { n: 0, t: now };
+    try {
+      const old = JSON.parse(localStorage.getItem('cq_tries') || 'null');
+      if (old && typeof old.n === 'number') rec = old;
+    } catch (e) { }
+    if (now - rec.t > 10 * 60 * 1000) rec = { n: 0, t: now };
+    rec.n += 1;
+    try { localStorage.setItem('cq_tries', JSON.stringify(rec)); } catch (e) { }
+    return rec.n;
+  }
+
+  function openPaywall(mode, onSuccess) {
+    payCallback = onSuccess || null;
+    const isAfter = mode === 'after';
+
+    els.payTitle.textContent = isAfter ? '解锁完整结果' : '解锁这项测试';
+    els.payDesc.innerHTML = isAfter
+      ? '20 道题都答完了，就差最后一步。<br>解锁后立刻看到你的城市和完整解读。'
+      : '答完 20 道题，看你的城市人格和完整解读。';
+
+    /* ---- 购买入口：二维码 / 购买按钮 / 微信号，配了哪个显示哪个 ---- */
+    const hasQr = !!PAY.qr;
+    const hasBuy = !!PAY.buyUrl;
+    const hasContact = !!PAY.contact;
+    const hasAny = hasQr || hasBuy || hasContact;
+
+    els.payQr.hidden = !hasQr;
+    if (hasQr) els.payQr.src = PAY.qr;
+
+    let tip = '';
+    if (hasQr && hasContact) {
+      tip = `扫码付款 <span class="pay-price">¥${PAY.price}</span> 后，加微信 <b>${PAY.contact}</b> 领取激活码`;
+    } else if (hasQr) {
+      tip = `扫码付款 <span class="pay-price">¥${PAY.price}</span>，把付款截图发给卖家领取激活码`;
+    } else if (hasContact) {
+      tip = `联系 <b>${PAY.contact}</b> 购买，付款后当场发你激活码`;
+    } else if (hasBuy) {
+      tip = `¥${PAY.price} 购买后会自动发一串激活码，复制它回到本页输入即可`;
+    }
+    els.payTip.innerHTML = tip;
+
+    els.payGoods.hidden = !(hasQr || hasContact);
+    els.payBuy.hidden = !hasBuy;
+    if (hasBuy) {
+      els.payBuy.href = PAY.buyUrl;
+      els.payBuy.textContent = `¥${PAY.price} 立即解锁 →`;
+    }
+
+    /* 没有购买入口时，隐藏分隔线，"验证激活码"变成唯一按钮 */
+    els.payOr.hidden = !hasAny;
+    els.paywall.classList.toggle('has-buy', hasAny);
+    if (!hasAny) els.payDesc.innerHTML += '<br><span style="color:#A5927F">（购买通道尚未配置）</span>';
+
+    els.payErr.textContent = '';
+    els.paywall.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { try { els.payInput.focus(); } catch (e) { } }, 260);
+  }
+
+  function closePaywall() {
+    els.paywall.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function submitCode() {
+    const raw = els.payInput.value;
+    if (!raw.trim()) { els.payErr.textContent = '请先输入激活码'; return; }
+    if (bumpTries() > 8) { els.payErr.textContent = '试错次数太多，请 10 分钟后再来'; return; }
+    if (!verifyCode(raw)) {
+      els.payErr.textContent = '激活码不正确，检查一下有没有少几位';
+      return;
+    }
+    setUnlocked();
+    els.payErr.textContent = '';
+    els.payInput.value = '';
+    closePaywall();
+    const cb = payCallback;
+    payCallback = null;
+    toast('已解锁，欢迎');
+    if (cb) setTimeout(cb, 120);
+  }
+
+  /* ---------- 计分 ---------- */
+  function tally() {
+    const s = {}, prim = {}, hits = {};
+    CITIES.forEach(c => { s[c] = 0; prim[c] = 0; hits[c] = 0; });
+    answers.forEach((ai, qi) => {
+      if (ai == null) return;
+      const w = QS[qi].options[ai].s;
+      for (const c in w) {
+        s[c] += w[c];
+        hits[c] += 1;
+        if (w[c] >= 2) prim[c] += 1;
+      }
+    });
+    const rank = CITIES.slice().sort((a, b) =>
+      s[b] - s[a] || prim[b] - prim[a] || CITIES.indexOf(a) - CITIES.indexOf(b));
+    const top = s[rank[0]] || 1;
+    return rank.map(c => ({
+      key: c,
+      score: s[c],
+      hits: hits[c],
+      pct: Math.min(99, Math.round(60 + 39 * Math.sqrt(s[c] / top)))
+    }));
+  }
+
+  /* ---------- 答题渲染 ---------- */
+  function renderQuestion(dir) {
+    const q = QS[idx];
+    els.qNow.textContent = String(idx + 1).padStart(2, '0');
+    els.qTag.textContent = 'QUESTION ' + String(idx + 1).padStart(2, '0');
+    els.qTitle.textContent = q.q;
+    els.bar.style.width = ((answers.filter(a => a != null).length) / QS.length * 100) + '%';
+    els.back.disabled = idx === 0;
+    els.foot.innerHTML = idx === QS.length - 1
+      ? '最后一题了 · 选完立刻出结果'
+      : '凭直觉选，别纠结 · 还剩 <b>' + (QS.length - idx - 1) + '</b> 题';
+
+    els.options.innerHTML = '';
+    q.options.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt' + (answers[idx] === i ? ' is-picked' : '');
+      b.type = 'button';
+      b.innerHTML = '<span class="key">' + LETTERS[i] + '</span><span class="txt"></span>';
+      b.querySelector('.txt').textContent = o.t;
+      b.addEventListener('click', () => choose(i));
+      els.options.appendChild(b);
+    });
+
+    els.qbody.classList.remove('in');
+    void els.qbody.offsetWidth;
+    els.qbody.classList.add('in');
+  }
+
+  function choose(i) {
+    if (locked) return;
+    locked = true;
+    answers[idx] = i;
+    save();
+
+    [...els.options.children].forEach((b, k) => {
+      b.classList.toggle('is-picked', k === i);
+      b.classList.toggle('is-dim', k !== i);
+    });
+    els.bar.style.width = ((answers.filter(a => a != null).length) / QS.length * 100) + '%';
+
+    setTimeout(() => {
+      locked = false;
+      if (idx < QS.length - 1) {
+        idx += 1;
+        renderQuestion(1);
+        save();
+      } else {
+        showResult();
+      }
+    }, 260);
+  }
+
+  function goBack() {
+    if (locked || idx === 0) return;
+    idx -= 1;
+    renderQuestion(-1);
+    save();
+  }
+
+  function start(fromSaved) {
+    if (PAY.mode === 'before' && !isUnlocked()) {
+      openPaywall('before', () => start(fromSaved));
+      return;
+    }
+    if (!fromSaved) {
+      answers.fill(null);
+      idx = 0;
+      save();
+    }
+    showScreen('screen-quiz');
+    renderQuestion(0);
+  }
+
+  /* ---------- 结果 ---------- */
+  function showResult() {
+    const rank = tally();
+    const win = rank[0];
+    const city = DATA.cities[win.key];
+    if (PAY.mode === 'after' && !isUnlocked()) { renderTeaser(win); return; }
+    document.documentElement.style.setProperty('--accent', city.color);
+    document.documentElement.style.setProperty('--accent-soft', hexA(city.color, .10));
+
+    const others = rank.slice(1, 3);
+    const kw = city.keywords.map(k => '<span class="chip">' + k + '</span>').join('');
+    const vibes = city.vibe.map(v => '<li>' + v + '</li>').join('');
+    const inds = city.industries.split(' / ').map(t => '<span>' + t + '</span>').join('');
+
+    els.result.innerHTML = `
+      <div class="res-hero">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="53"></circle>
+            <circle class="bar" cx="60" cy="60" r="53" id="ringBar"></circle>
+          </svg>
+          <div class="ring-num"><b id="matchNum">0</b><span>%</span></div>
+        </div>
+        <p class="res-eyebrow">你的城市人格</p>
+        <h2 class="city-name">${city.name}</h2>
+        <p class="city-sub">${city.en} · ${city.type}</p>
+        <div class="persona"><em>${city.emoji}</em>${city.persona}</div>
+        <div class="chips">${kw}</div>
+      </div>
+
+      <div class="card">
+        <h3>为什么是这里</h3>
+        <p>${city.why}</p>
+      </div>
+
+      <div class="card">
+        <h3>生活大概长这样</h3>
+        <ul class="vibe-list">${vibes}</ul>
+      </div>
+
+      <div class="card">
+        <h3>适合你的方向</h3>
+        <div class="tags">${inds}</div>
+      </div>
+
+      <div class="card warn">
+        <h3>劝退提醒</h3>
+        <p>${city.warning}</p>
+      </div>
+
+      <blockquote class="quote">${quoteHTML(city.quote)}</blockquote>
+
+      <div class="card rank">
+        <h3>你的备选城市</h3>
+        <div class="rank-row">
+          <span class="rn">01</span><span class="rt">${city.name}</span>
+          <span class="bar"><i data-w="${win.pct}" style="background:${city.color}"></i></span>
+          <span class="rp">${win.pct}%</span>
+        </div>
+        ${others.map((o, i) => `
+        <div class="rank-row">
+          <span class="rn">0${i + 2}</span><span class="rt">${DATA.cities[o.key].name}</span>
+          <span class="bar b${i + 2}"><i data-w="${o.pct}"></i></span>
+          <span class="rp">${o.pct}%</span>
+        </div>`).join('')}
+        <p class="rank-note">20 题里，有 ${win.hits} 道题的答案把票投给了${city.name}。</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="posterBtn">保存结果图片</button>
+        <div class="btn-row">
+          <button class="btn ghost" id="copyBtn">复制文案</button>
+          <button class="btn ghost" id="againBtn">再测一次</button>
+        </div>
+      </div>
+
+      <p class="result-foot">${BRAND} · 仅供娱乐<br>愿你选的城市，刚好也选了你。</p>
+    `;
+
+    showScreen('screen-result');
+
+    /* 动画：环形进度 + 数字滚动 + 条形图 */
+    requestAnimationFrame(() => {
+      const bar = document.getElementById('ringBar');
+      bar.style.strokeDashoffset = String(333 * (1 - win.pct / 100));
+      animateNum(document.getElementById('matchNum'), win.pct);
+      setTimeout(() => {
+        document.querySelectorAll('.bar i').forEach(el => {
+          el.style.width = (el.dataset.w || 0) + '%';
+        });
+      }, 220);
+    });
+
+    $('#posterBtn').addEventListener('click', () => openPoster(win, rank));
+    $('#copyBtn').addEventListener('click', () => copyText(win, city));
+    $('#againBtn').addEventListener('click', () => {
+      answers.fill(null); idx = 0; save();
+      document.documentElement.style.setProperty('--accent', '#FF5B4A');
+      document.documentElement.style.setProperty('--accent-soft', 'rgba(255,91,74,.10)');
+      start(true);
+    });
+  }
+
+  /* 未解锁时的结果占位：给足获得感，但不泄露城市 */
+  function renderTeaser(win) {
+    document.documentElement.style.setProperty('--accent', '#FF5B4A');
+    document.documentElement.style.setProperty('--accent-soft', 'rgba(255,91,74,.10)');
+
+    els.result.innerHTML = `
+      <div class="res-hero">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="53"></circle>
+            <circle class="bar" cx="60" cy="60" r="53" id="ringBar"></circle>
+          </svg>
+          <div class="ring-num"><b id="matchNum">0</b><span>%</span></div>
+        </div>
+        <p class="res-eyebrow">你的城市人格已生成</p>
+        <div class="teaser-lock">🔒</div>
+        <h2 class="teaser-city">████</h2>
+        <p class="city-sub">8 座城市里，和你最搭的那一座</p>
+      </div>
+
+      <p class="teaser-hook">20 道题里，有 <b>${win.hits}</b> 道题的答案<br>都指向了同一座城市。</p>
+
+      <div class="actions">
+        <button class="btn primary" id="teaserUnlock">¥${PAY.price} 解锁我的城市</button>
+        <div class="btn-row">
+          <button class="btn ghost" id="teaserAgain">再测一次</button>
+        </div>
+      </div>
+      <p class="result-foot">解锁后可查看：完整解读 · 生活画像 · 劝退提醒 · 可保存的结果海报</p>
+    `;
+    showScreen('screen-result');
+
+    requestAnimationFrame(() => {
+      const bar = document.getElementById('ringBar');
+      if (bar) bar.style.strokeDashoffset = String(333 * (1 - win.pct / 100));
+      animateNum(document.getElementById('matchNum'), win.pct);
+    });
+
+    document.getElementById('teaserUnlock').addEventListener('click', () => {
+      openPaywall('after', () => showResult());
+    });
+    document.getElementById('teaserAgain').addEventListener('click', () => {
+      answers.fill(null); idx = 0; save();
+      start(true);
+    });
+  }
+
+  function animateNum(el, to) {
+    const dur = 1000, t0 = performance.now();
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+  }
+
+  /* 长引言在标点处断成两行，比浏览器自动换行好看 */
+  function quoteHTML(text) {
+    const MAX = 18;
+    if (text.length <= MAX) return '「' + text + '」';
+    let best = -1, bestDiff = 1e9;
+    for (let i = 6; i <= text.length - 6; i++) {
+      if ('，。、；：'.includes(text[i - 1])) {
+        const d = Math.abs(i - (text.length - i));
+        if (d < bestDiff) { bestDiff = d; best = i; }
+      }
+    }
+    if (best < 0) return '「' + text + '」';
+    return '「' + text.slice(0, best) + '<br>' + text.slice(best) + '」';
+  }
+
+  /* ---------- 文案 ---------- */
+  function resultText(win, city) {
+    return `我的城市人格是「${city.name} · ${city.persona}」，匹配度 ${win.pct}%。\n`
+      + `「${city.quote}」\n\n`
+      + `20 道题测出你适合在哪座城市工作，你也来试试？`;
+  }
+
+  function copyText(win, city) {
+    const text = resultText(win, city);
+    const done = () => toast('文案已复制，去发笔记吧');
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;top:-999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择文字'); }
+    ta.remove();
+  }
+
+  /* ---------- 结果海报（Canvas 1080×1440） ---------- */
+  const W = 1080, H = 1440;
+  const FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawPoster(win, rank) {
+    const city = DATA.cities[win.key];
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+
+    /* 底色 */
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#FFF8F1');
+    g.addColorStop(.55, '#FFF4EC');
+    g.addColorStop(1, hexA(city.color, .16));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 装饰 */
+    ctx.globalAlpha = .22;
+    ctx.fillStyle = city.color;
+    ctx.beginPath(); ctx.arc(1140, 60, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = .16;
+    ctx.fillStyle = '#FFB199';
+    ctx.beginPath(); ctx.arc(60, 1330, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    /* 顶部 */
+    ctx.fillStyle = '#8B7767';
+    ctx.font = `700 26px ${FONT}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(BRAND, 80, 110);
+    ctx.textAlign = 'right';
+    ctx.fillText('20Q · 城市人格测试', W - 80, 110);
+    ctx.textAlign = 'left';
+    ctx.strokeStyle = 'rgba(74,45,26,.14)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(80, 146); ctx.lineTo(W - 80, 146); ctx.stroke();
+
+    /* 主视觉 */
+    ctx.fillStyle = '#8B7767';
+    ctx.font = `700 34px ${FONT}`;
+    ctx.fillText('我的城市人格是', 80, 268);
+
+    ctx.fillStyle = city.color;
+    ctx.font = `900 132px ${FONT}`;
+    ctx.fillText(city.name, 78, 400);
+
+    ctx.fillStyle = '#9C8878';
+    ctx.font = `700 28px ${FONT}`;
+    ctx.fillText(city.en + '　·　' + city.type, 80, 452);
+
+    /* 匹配度标签（右上） */
+    const badge = `${win.pct}% 匹配`;
+    ctx.font = `800 30px ${FONT}`;
+    const bw = ctx.measureText(badge).width + 56;
+    ctx.fillStyle = city.color;
+    roundRect(ctx, W - 80 - bw, 330, bw, 68, 34);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.fillText(badge, W - 80 - bw / 2, 376);
+    ctx.textAlign = 'left';
+
+    /* 人设胶囊 */
+    const per = city.emoji + ' ' + city.persona;
+    ctx.font = `800 34px ${FONT}`;
+    const pw = ctx.measureText(per).width + 72;
+    ctx.fillStyle = hexA(city.color, .14);
+    roundRect(ctx, 80, 500, pw, 78, 39);
+    ctx.fill();
+    ctx.fillStyle = city.color;
+    ctx.fillText(per, 116, 552);
+
+    /* 关键词 */
+    let kx = 80;
+    ctx.font = `800 30px ${FONT}`;
+    city.keywords.forEach(k => {
+      const w = ctx.measureText(k).width + 52;
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, kx, 622, w, 62, 20);
+      ctx.fill();
+      ctx.fillStyle = '#5C4938';
+      ctx.fillText(k, kx + 26, 665);
+      kx += w + 16;
+    });
+
+    /* 引言 */
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    roundRect(ctx, 80, 726, W - 160, 286, 34);
+    ctx.fill();
+    ctx.strokeStyle = hexA(city.color, .3);
+    ctx.setLineDash([10, 10]);
+    ctx.lineWidth = 3;
+    roundRect(ctx, 80, 726, W - 160, 286, 34);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = city.color;
+    drawQuote(ctx, '「' + city.quote + '」', W / 2, 862, W - 260);
+
+    ctx.fillStyle = '#9C8878';
+    ctx.font = `600 25px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('匹配度依据你的 20 道答案计算', W / 2, 974);
+    ctx.textAlign = 'left';
+
+    /* 备选城市 */
+    ctx.fillStyle = '#8B7767';
+    ctx.font = `800 26px ${FONT}`;
+    ctx.fillText('你的备选城市', 80, 1090);
+
+    rank.slice(1, 3).forEach((o, i) => {
+      const y = 1140 + i * 74;
+      const oc = DATA.cities[o.key];
+      ctx.fillStyle = '#5C4938';
+      ctx.font = `800 30px ${FONT}`;
+      ctx.fillText(oc.name, 80, y + 10);
+      ctx.fillStyle = 'rgba(74,45,26,.10)';
+      roundRect(ctx, 200, y - 8, 640, 20, 10);
+      ctx.fill();
+      ctx.fillStyle = oc.color;
+      roundRect(ctx, 200, y - 8, 640 * (o.pct / 100), 20, 10);
+      ctx.fill();
+      ctx.fillStyle = '#8B7767';
+      ctx.font = `800 26px ${FONT}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(o.pct + '%', W - 80, y + 8);
+      ctx.textAlign = 'left';
+    });
+
+    /* 页脚 */
+    ctx.strokeStyle = 'rgba(74,45,26,.14)';
+    ctx.beginPath(); ctx.moveTo(80, 1330); ctx.lineTo(W - 80, 1330); ctx.stroke();
+    ctx.fillStyle = '#8B7767';
+    ctx.font = `700 26px ${FONT}`;
+    ctx.fillText(HANDLE, 80, 1382);
+    ctx.textAlign = 'right';
+    ctx.fillText('20 题，测出你的城市人格', W - 80, 1382);
+    ctx.textAlign = 'left';
+
+    return cv;
+  }
+
+  /* 把一句引言排成 1~2 行：优先在标点后断行，并让两行长度接近 */
+  function splitLines(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return [text];
+    const chars = [...text];
+    const punct = '，。、！？；：」';
+    let best = null;
+    for (let i = 1; i < chars.length; i++) {
+      const a = chars.slice(0, i).join('');
+      const b = chars.slice(i).join('');
+      const wa = ctx.measureText(a).width;
+      const wb = ctx.measureText(b).width;
+      if (wa > maxW || wb > maxW) continue;
+      const score = Math.abs(wa - wb) - (punct.includes(chars[i - 1]) ? 260 : 0);
+      if (!best || score < best.score) best = { score, lines: [a, b] };
+    }
+    return best ? best.lines : [text];
+  }
+
+  function drawQuote(ctx, text, cx, cy, maxW) {
+    for (const size of [46, 42, 38, 34]) {
+      ctx.font = `900 ${size}px ${FONT}`;
+      const lines = splitLines(ctx, text, maxW);
+      if (lines.length > 2) continue;
+      const lh = size * 1.42;
+      ctx.textAlign = 'center';
+      lines.forEach((l, i) => ctx.fillText(l, cx, cy + (i - (lines.length - 1) / 2) * lh + size * 0.35));
+      ctx.textAlign = 'left';
+      return;
+    }
+  }
+
+  function wrapText(ctx, text, x, y, maxW, lineH, maxLines) {
+    const chars = [...text];
+    let line = '', lines = 0;
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        lines++;
+        if (lines >= maxLines) { ctx.fillText(line.slice(0, -1) + '…', x, y + (lines - 1) * lineH); return; }
+        ctx.fillText(line, x, y + (lines - 1) * lineH);
+        line = chars[i];
+      } else {
+        line = test;
+      }
+    }
+    ctx.fillText(line, x, y + lines * lineH);
+  }
+
+  function openPoster(win, rank) {
+    const cv = drawPoster(win, rank);
+    els.posterImg.src = cv.toDataURL('image/png');
+    els.poster.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closePoster() {
+    els.poster.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- 事件 ---------- */
+  els.start.addEventListener('click', () => start(false));
+  els.payBtn.addEventListener('click', submitCode);
+  els.payClose.addEventListener('click', closePaywall);
+  els.payInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitCode(); });
+  els.paywall.addEventListener('click', e => { if (e.target === els.paywall) closePaywall(); });
+  els.back.addEventListener('click', goBack);
+  els.posterClose.addEventListener('click', closePoster);
+  els.poster.addEventListener('click', e => { if (e.target === els.poster) closePoster(); });
+  els.resume.addEventListener('click', () => {
+    if (PAY.mode === 'before' && !isUnlocked()) {
+      openPaywall('before', () => els.resume.click());
+      return;
+    }
+    const s = load();
+    if (!s) return;
+    s.answers.forEach((a, i) => { answers[i] = a; });
+    if (s.answers.every(a => a != null)) { showResult(); }
+    else {
+      idx = Math.min(s.idx || 0, QS.length - 1);
+      while (idx < QS.length && answers[idx] != null) idx = Math.min(idx + 1, QS.length - 1);
+      showScreen('screen-quiz');
+      renderQuestion(0);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (els.paywall.hidden === false) {
+      if (e.key === 'Escape') closePaywall();
+      return;
+    }
+    if (els.poster.hidden === false) {
+      if (e.key === 'Escape') closePoster();
+      return;
+    }
+    if (!els.quiz.classList.contains('is-active')) return;
+    const k = e.key.toUpperCase();
+    const i = LETTERS.indexOf(k);
+    if (i > -1) { e.preventDefault(); choose(i); }
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); goBack(); }
+  });
+
+  /* ---------- 启动 ---------- */
+  document.getElementById('cityStrip').innerHTML = CITIES
+    .map(c => `<span>${DATA.cities[c].emoji} ${DATA.cities[c].name}</span>`).join('');
+
+  const params = new URLSearchParams(location.search);
+  if (params.has('still')) document.documentElement.classList.add('still');
+  const payOverride = params.get('pay');
+  if (payOverride === 'off' || payOverride === 'before' || payOverride === 'after') {
+    PAY.mode = payOverride;
+    unlockedCache = null;
+  }
+  /* 预览购买入口：?qr=pay.png / ?buy=https://... / ?contact=你的微信 */
+  if (params.get('qr')) PAY.qr = params.get('qr');
+  if (params.get('buy')) PAY.buyUrl = params.get('buy');
+  if (params.get('contact')) PAY.contact = params.get('contact');
+
+  const saved = load();
+  if (saved && Array.isArray(saved.answers) && saved.answers.some(a => a != null)) {
+    els.resume.hidden = false;
+    els.resume.textContent = saved.answers.every(a => a != null)
+      ? '查看上次的结果 →' : '继续上次的进度 →';
+  }
+
+  /* 直达链接解锁：把 ?k=激活码 的链接放进付费内容里，点开即解锁
+     解锁后把地址栏里的 k 参数抹掉，避免被顺手复制走 */
+  const keyParam = params.get('k');
+  if (keyParam && PAY.mode !== 'off' && verifyCode(keyParam)) {
+    setUnlocked();
+    try {
+      history.replaceState(null, '', location.pathname + (location.hash || ''));
+    } catch (e) { }
+  }
+
+  /* 收费模式下，首页补一句"要输码才能解锁"，别让用户觉得被套路 */
+  if (PAY.mode !== 'off') {
+    const unlockRow = document.getElementById('whatUnlock');
+    if (unlockRow) unlockRow.hidden = false;
+  }
+
+  /* 截图/演示模式：?demo=quiz&i=5 / result&city=chengdu / card&city=chengdu / poster */
+  const demo = params.get('demo');
+  function demoAnswers(key) {
+    QS.forEach((q, i) => {
+      let best = 0, bv = -1;
+      q.options.forEach((o, j) => {
+        const v = (o.s[key] || 0) * 10 + Object.values(o.s).reduce((a, b) => a + b, 0);
+        if (v > bv) { bv = v; best = j; }
+      });
+      answers[i] = best;
+    });
+  }
+
+  if (demo === 'quiz') {
+    const i = Math.max(0, Math.min(QS.length - 1, parseInt(params.get('i') || '0', 10)));
+    for (let k = 0; k < i; k++) answers[k] = 1;
+    idx = i;
+    showScreen('screen-quiz');
+    renderQuestion(0);
+  } else if (demo === 'result' || demo === 'poster' || demo === 'card') {
+    const key = DATA.cities[params.get('city')] ? params.get('city') : CITIES[0];
+    demoAnswers(key);
+    if (demo === 'card') {
+      const rank0 = tally();
+      const cv = drawPoster(rank0[0], rank0);
+      cv.setAttribute('style', 'display:block;margin:0');
+      document.body.textContent = '';
+      document.body.appendChild(cv);
+    } else {
+      showResult();
+      if (demo === 'poster') {
+        const rank0 = tally();
+        setTimeout(() => openPoster(rank0[0], rank0), 120);
+      }
+    }
+  } else if (demo === 'pay') {
+    openPaywall(params.get('mode') === 'after' ? 'after' : 'before');
+  } else if (demo === 'teaser') {
+    const key = DATA.cities[params.get('city')] ? params.get('city') : CITIES[0];
+    demoAnswers(key);
+    renderTeaser(tally()[0]);
+  }
+  const sc = parseInt(params.get('scroll') || '0', 10);
+  if (sc > 0) window.scrollTo(0, sc);
+})();
+</script>
+</body>
+</html>
